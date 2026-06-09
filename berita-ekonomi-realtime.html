@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Berita Ekonomi Real-Time</title>
+<style>
+body{font-family:Arial,sans-serif;background:#f4f4f4;margin:0;padding:20px}
+h1{text-align:center}
+.news{background:white;padding:15px;margin:10px auto;max-width:800px;border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,.1)}
+.news a{text-decoration:none;color:#0066cc;font-weight:bold}
+</style>
+</head>
+<body>
+<h1>📈 Berita Ekonomi Real-Time</h1>
+<div id="news"></div>
+<script>
+const rss='https://api.rss2json.com/v1/api.json?rss_url=https://www.cnbcindonesia.com/market/rss';
+async function loadNews(){
+ try{
+  const res=await fetch(rss);
+  const data=await res.json();
+  let html='';
+  data.items.slice(0,15).forEach(item=>{
+   html+=`<div class="news"><a href="${item.link}" target="_blank">${item.title}</a><p>${item.pubDate}</p></div>`;
+  });
+  document.getElementById('news').innerHTML=html;
+ }catch(err){
+  document.getElementById('news').innerHTML='Gagal memuat berita.';
+ }
+}
+loadNews();
+setInterval(loadNews,300000);
+</script>
+</body>
+</html>
